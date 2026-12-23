@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giáo viên – Mật Ngữ Cấm</title>
+<link rel="icon" href="/img/icon.svg">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/game.css">
+<link rel="stylesheet" href="/css/teacher.css">
+<link rel="stylesheet" href="/css/mm.css">
+<link rel="stylesheet" href="/css/mn.css">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+</head>
+<body class="mn">
+<div class="stars"></div>
+<header class="topbar hidden" id="topbar">
+  <a class="brand" href="#bo-cau-hoi"><img src="/img/icon.svg" alt="" width="34" height="34"><span>Mật Ngữ Cấm</span></a>
+  <nav>
+    <a href="#bo-cau-hoi" data-nav="bo">Bộ thẻ từ khóa</a>
+    <a href="#lich-su" data-nav="lich">Lịch sử & báo cáo</a>
+    <a href="#tai-khoan" data-nav="tai">Tài khoản</a>
+  </nav>
+  <div class="grow"></div>
+  <span class="muted" id="who"></span>
+  <button class="icon-btn" id="logout" title="Đăng xuất">Đăng xuất</button>
+</header>
+<div id="activeRooms"></div>
+<main id="app" class="container"></main>
+<script type="module" src="/js/teacher.js"></script>
+</body>
+</html>

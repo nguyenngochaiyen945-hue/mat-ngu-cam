@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mật Ngữ Cấm – Hiểu Ý Đồng Đội</title>
+<meta name="description" content="Gameshow ôn tập 5–7 phút cho cả lớp: chia đội, một bạn gợi ý từ khóa bí mật mà không dùng từ cấm, đồng đội suy luận đoán từ. Hiểu bản chất kiến thức mới diễn đạt được cho người khác hiểu.">
+<link rel="icon" href="/img/icon.svg">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/mm.css">
+<link rel="stylesheet" href="/css/mn.css">
+<style>
+  .hero-bg { position: fixed; inset: 0; z-index: 0; background: #07051a; }
+  .hero-bg canvas { width: 100%; height: 100%; display: block; }
+  .landing { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 20px 16px 40px; gap: 18px; position: relative; z-index: 2; }
+  .landing .mn-logo { margin-bottom: auto; margin-top: 2vh; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 330px)); gap: 16px; }
+  @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
+  .cards .panel { text-align: center; }
+  .join-line { display: flex; gap: 8px; }
+  .join-line input { text-align: center; font: 800 1.6rem var(--title); letter-spacing: 6px; }
+</style>
+</head>
+<body class="mn">
+<div class="hero-bg" id="bg"></div>
+<div class="landing">
+  <div class="mn-logo"><span class="l1">MẬT NGỮ CẤM</span><span class="l2">HIỂU Ý ĐỒNG ĐỘI</span></div>
+  <div class="cards">
+    <div class="panel holo stack"><h2>Học sinh</h2><p class="muted">Nhập mã phòng 6 chữ số do thầy cô cung cấp (hoặc quét mã QR) – không cần tài khoản.</p>
+      <form class="join-line" id="jf"><input class="input" id="jc" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="Mã phòng"><button class="btn neon">Vào</button></form></div>
+    <div class="panel holo stack"><h2>Giáo viên</h2><p class="muted">Soạn thẻ từ khóa và từ cấm, tạo phòng có mã QR, trình chiếu sân khấu gameshow và xem báo cáo lớp.</p>
+      <a class="btn gold lg" href="/giao-vien">Đăng nhập / Đăng ký</a></div>
+  </div>
+</div>
+<script type="module">
+  document.getElementById('jf').onsubmit = (e) => { e.preventDefault(); const c = document.getElementById('jc').value.replace(/\D/g, ''); location.href = '/play' + (c ? '?code=' + c : ''); };
+  import('/js/stage.js').then(({ StageView }) => {
+    const el = document.getElementById('bg'); const cv = document.createElement('canvas'); el.appendChild(cv);
+    const v = new StageView(cv, { mode: 'host' }); v.setPhase('lobby');
+    v.setTeams([{ team: 0, name: 'Sao Băng', color: '#ff4d8d', icon: 'star', score: 0 }, { team: 1, name: 'Tia Chớp', color: '#ffc928', icon: 'bolt', score: 0 }, { team: 2, name: 'Sóng Biển', color: '#38bdf8', icon: 'wave', score: 0 }, { team: 3, name: 'Lá Xanh', color: '#4ade80', icon: 'leaf', score: 0 }]);
+    window.__stage = v;
+    setTimeout(() => v.say('Xin chào! Ai sẽ là người hiểu ý đồng đội nhất hôm nay?', 5000), 1200);
+  }).catch(e => console.warn(e));
+</script>
+</body>
+</html>

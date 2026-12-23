@@ -1,0 +1,25 @@
+# Cấu hình triển khai trên Render (render.com) – gói miễn phí.
+# Gói miễn phí không có ổ đĩa bền vững: đặt biến DATABASE_URL (chuỗi kết nối PostgreSQL, ví dụ Neon miễn phí)
+# để máy chủ tự sao lưu và khôi phục tài khoản, câu hỏi, báo cáo, ảnh tải lên.
+# Để lưu lâu dài cho lớp học thật: đổi plan thành starter, thêm đoạn disk bên dưới và biến DATA_DIR=/var/data.
+#    disk:
+#      name: du-lieu
+#      mountPath: /var/data
+#      sizeGB: 1
+services:
+  - type: web
+    name: mat-ngu-cam
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false

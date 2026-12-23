@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0626">
+<title>Tham gia – Mật Ngữ Cấm</title>
+<link rel="icon" href="/img/icon.svg">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/game.css">
+<link rel="stylesheet" href="/css/mm.css">
+<link rel="stylesheet" href="/css/mn.css">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+</head>
+<body class="player mm mn">
+<div class="mn-bg" aria-hidden="true"><i></i></div>
+<!-- Màn hình tham gia -->
+<section id="joinView" class="p-wrap">
+  <div class="mn-logo"><span class="l1">MẬT NGỮ CẤM</span><span class="l2">HIỂU Ý ĐỒNG ĐỘI</span></div>
+  <div class="panel holo stack join-card">
+    <div id="stepCode">
+      <label class="f" for="inCode">Mã phòng (6 chữ số)</label>
+      <input class="input big-input" id="inCode" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
+      <div class="row" style="margin-top:12px;justify-content:center"><button class="btn neon lg" id="btnCode">Tiếp tục</button></div>
+      <p class="muted small center">Mã phòng hiện trên màn hình của thầy cô. Em cũng có thể quét mã QR.</p>
+    </div>
+    <div id="stepHero" class="hidden stack">
+      <div class="center"><b id="roomTitle"></b></div>
+      <div class="grid2">
+        <div><label class="f" for="inName">Tên hoặc biệt danh</label><input class="input" id="inName" maxlength="40" placeholder="Ví dụ: Minh An" autocomplete="nickname"></div>
+        <div><label class="f" id="codeLbl" for="inSid">Mã học sinh (nếu có)</label><input class="input" id="inSid" maxlength="30" placeholder="Không bắt buộc"></div>
+      </div>
+      <label class="f">Chọn nhân vật của em</label>
+      <div class="av-grid" id="avGrid"></div>
+      <div class="sw" id="colGrid"></div>
+      <div class="row" style="justify-content:center"><button class="btn neon xl" id="btnJoin">Lên sân khấu!</button></div>
+      <p class="muted small center">Không cần tài khoản. Tên của em chỉ hiện trong lớp học này. Hệ thống tự chia đội và tự đổi vai mỗi lượt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Màn hình chơi -->
+<section id="gameView" class="hidden">
+  <div class="hud">
+    <div class="hud-top">
+      <div class="phase-chip" id="phaseChip"><small id="hRound"></small><b id="hPhase">Phòng chờ</b><span id="hTimer"></span></div>
+      <div class="grow"></div>
+      <div class="hud-stats" id="hStats"></div>
+      <button class="icon-btn" id="btnSound" title="Âm thanh" aria-label="Bật/tắt âm thanh"></button>
+      <button class="icon-btn" id="btnSettings" title="Cài đặt" aria-label="Cài đặt"></button>
+    </div>
+  </div>
+  <div class="mc-strip"><canvas id="mcCanvas"></canvas><div class="team-tag hidden" id="teamTag"></div></div>
+  <!-- Lượt chơi: người gợi ý / người đoán -->
+  <div class="turn hidden" id="turnView"></div>
+  <div class="panel-sheet hidden" id="sheet"><div class="sheet-in panel holo"><button class="sheet-x" id="sheetX" aria-label="Đóng">×</button><div id="sheetBody"></div></div></div>
+  <div class="overlay hidden" id="ov"></div>
+  <div class="burst hidden" id="burst"></div>
+</section>
+<script type="module" src="/js/play.js"></script>
+</body>
+</html>

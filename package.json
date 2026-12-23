@@ -1,0 +1,33 @@
+{
+  "name": "mat-ngu-cam",
+  "version": "1.0.0",
+  "description": "Mật Ngữ Cấm – Hiểu Ý Đồng Đội: gameshow ôn tập 5–7 phút, chia đội, một bạn gợi ý từ khóa mà không dùng từ cấm, đồng đội suy luận đoán từ",
+  "main": "server/index.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --no-warnings server/start.js",
+    "dev": "node --watch --no-warnings server/index.js",
+    "test": "node --no-warnings tests/smoke-test.js",
+    "loadtest": "node --no-warnings tests/load-test.js"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.2.6",
+    "@fontsource/nunito": "^5.2.7",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "katex": "^0.19.1",
+    "multer": "^2.5.0",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}
